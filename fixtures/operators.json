@@ -1,0 +1,11 @@
+{
+  "note": "Synthetic operators for the shift-change simulation. Not real people or accounts.",
+  "shift_change": "day->swing handoff, 15:00",
+  "operators": [
+    {"operator_id": "op-1", "name": "Operator A", "station": "north-dock"},
+    {"operator_id": "op-2", "name": "Operator B", "station": "north-dock"},
+    {"operator_id": "op-3", "name": "Operator C", "station": "south-aisle"},
+    {"operator_id": "op-4", "name": "Operator D", "station": "south-aisle"},
+    {"operator_id": "op-5", "name": "Operator E", "station": "charging"}
+  ]
+}

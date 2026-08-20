@@ -1,0 +1,10 @@
+{
+  "note": "Example route-override commands. Synthetic; illustrative of the command envelope only.",
+  "overrides": [
+    {"operator_id": "op-1", "robot_id": "R-101", "target_zone": "dock-A", "priority": "normal", "idempotency_key": "op-1:R-101:dock-A:v1"},
+    {"operator_id": "op-2", "robot_id": "R-205", "target_zone": "aisle-3", "priority": "normal", "idempotency_key": "op-2:R-205:aisle-3:v1"},
+    {"operator_id": "op-3", "robot_id": "R-307", "target_zone": "exit-N", "priority": "safety_critical", "idempotency_key": "op-3:R-307:exit-N:v1"},
+    {"operator_id": "op-4", "robot_id": "R-402", "target_zone": "charger-2", "priority": "normal", "idempotency_key": "op-4:R-402:charger-2:v1"},
+    {"operator_id": "op-5", "robot_id": "R-511", "target_zone": "staging-1", "priority": "safety_critical", "idempotency_key": "op-5:R-511:staging-1:v1"}
+  ]
+}

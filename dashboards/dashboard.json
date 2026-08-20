@@ -1,0 +1,85 @@
+{
+  "title": "Fleet Ops — Command Queue (Route Overrides)",
+  "description": "Observability for route-override command submission during shift changes. Prototype spec; wire panels to your real metrics backend before use.",
+  "refresh": "30s",
+  "tags": ["fleet-ops", "command-queue", "route-override", "prototype"],
+  "templating": [
+    {"name": "command_type", "type": "query", "query": "label_values(command_submission_latency_seconds, command_type)"},
+    {"name": "shift", "type": "custom", "options": ["day", "swing", "night"]}
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Submission latency (p50/p95/p99) by command type",
+      "type": "timeseries",
+      "unit": "s",
+      "targets": [
+        {"expr": "histogram_quantile(0.50, sum by (le, command_type) (rate(command_submission_latency_seconds_bucket[1m])))", "legend": "p50 {{command_type}}"},
+        {"expr": "histogram_quantile(0.95, sum by (le, command_type) (rate(command_submission_latency_seconds_bucket[1m])))", "legend": "p95 {{command_type}}"},
+        {"expr": "histogram_quantile(0.99, sum by (le, command_type) (rate(command_submission_latency_seconds_bucket[1m])))", "legend": "p99 {{command_type}}"}
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Command-queue depth (in-flight submissions)",
+      "type": "timeseries",
+      "unit": "short",
+      "targets": [
+        {"expr": "max(command_queue_inflight)", "legend": "in-flight"}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Submission throughput",
+      "type": "timeseries",
+      "unit": "ops",
+      "targets": [
+        {"expr": "sum(rate(command_submissions_total[1m]))", "legend": "submissions/s"}
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Deduplicated submissions (idempotency hits)",
+      "type": "timeseries",
+      "unit": "short",
+      "targets": [
+        {"expr": "sum(rate(command_submissions_deduplicated_total[1m]))", "legend": "deduped/s"}
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Safety-critical submission latency (p95)",
+      "type": "timeseries",
+      "unit": "s",
+      "targets": [
+        {"expr": "histogram_quantile(0.95, sum by (le) (rate(command_submission_latency_seconds_bucket{priority=\"safety_critical\"}[1m])))", "legend": "p95 safety-critical"}
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "name": "RouteOverrideSubmissionLatencyHigh",
+      "panel": 1,
+      "condition": "p95 submission latency > 1s for 5m",
+      "expr": "histogram_quantile(0.95, sum by (le) (rate(command_submission_latency_seconds_bucket{command_type=\"route_override\"}[5m]))) > 1",
+      "severity": "page",
+      "annotation": "Route-override p95 above SLO during (likely) shift change. Check queue depth and DB contention."
+    },
+    {
+      "name": "CommandQueueDepthHigh",
+      "panel": 2,
+      "condition": "in-flight > 25 for 5m",
+      "expr": "max(command_queue_inflight) > 25",
+      "severity": "warning",
+      "annotation": "Command queue backing up. Backpressure should be prioritizing safety-critical commands."
+    },
+    {
+      "name": "SafetyCriticalLatencyHigh",
+      "panel": 5,
+      "condition": "safety-critical p95 > 1s for 2m",
+      "expr": "histogram_quantile(0.95, sum by (le) (rate(command_submission_latency_seconds_bucket{priority=\"safety_critical\"}[2m]))) > 1",
+      "severity": "page",
+      "annotation": "Safety-critical overrides are slow. Investigate immediately."
+    }
+  ]
+}

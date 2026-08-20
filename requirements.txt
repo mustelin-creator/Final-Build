@@ -1,0 +1,4 @@
+# matplotlib is only required to regenerate the dashboard screenshots
+# (dashboards/generate_dashboards.py). The simulation core and the test suite
+# are standard-library only.
+matplotlib>=3.5

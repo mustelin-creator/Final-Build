@@ -1,0 +1,207 @@
+[
+  {
+    "trace_id": "trace-42",
+    "operator_id": "op-charlie",
+    "command_type": "hold_zone",
+    "idempotency_key": "op-charlie-cmd-0024",
+    "total_latency_s": 4.6332,
+    "spans": [
+      {
+        "name": "queue_wait",
+        "start_s": 1.6777,
+        "end_s": 6.1909,
+        "duration_s": 4.5132,
+        "attributes": {
+          "attempt": 0
+        }
+      },
+      {
+        "name": "lock_hold",
+        "start_s": 6.1909,
+        "end_s": 6.3109,
+        "duration_s": 0.12,
+        "attributes": {
+          "offloaded_db_rpc": false
+        }
+      },
+      {
+        "name": "db_write",
+        "start_s": 6.2009,
+        "end_s": 6.246,
+        "duration_s": 0.0452,
+        "attributes": {}
+      },
+      {
+        "name": "rpc_fanout",
+        "start_s": 6.246,
+        "end_s": 6.3109,
+        "duration_s": 0.0649,
+        "attributes": {}
+      }
+    ]
+  },
+  {
+    "trace_id": "trace-41",
+    "operator_id": "op-alpha",
+    "command_type": "route_override",
+    "idempotency_key": "op-alpha-cmd-0008",
+    "total_latency_s": 4.5153,
+    "spans": [
+      {
+        "name": "queue_wait",
+        "start_s": 1.6756,
+        "end_s": 6.0424,
+        "duration_s": 4.3668,
+        "attributes": {
+          "attempt": 0
+        }
+      },
+      {
+        "name": "lock_hold",
+        "start_s": 6.0424,
+        "end_s": 6.1909,
+        "duration_s": 0.1485,
+        "attributes": {
+          "offloaded_db_rpc": false
+        }
+      },
+      {
+        "name": "db_write",
+        "start_s": 6.0524,
+        "end_s": 6.0948,
+        "duration_s": 0.0424,
+        "attributes": {}
+      },
+      {
+        "name": "rpc_fanout",
+        "start_s": 6.0948,
+        "end_s": 6.1909,
+        "duration_s": 0.0961,
+        "attributes": {}
+      }
+    ]
+  },
+  {
+    "trace_id": "trace-49",
+    "operator_id": "op-bravo",
+    "command_type": "route_override",
+    "idempotency_key": "op-bravo-cmd-0012",
+    "total_latency_s": 4.4602,
+    "spans": [
+      {
+        "name": "queue_wait",
+        "start_s": 2.9592,
+        "end_s": 7.272,
+        "duration_s": 4.3129,
+        "attributes": {
+          "attempt": 1
+        }
+      },
+      {
+        "name": "lock_hold",
+        "start_s": 7.272,
+        "end_s": 7.4194,
+        "duration_s": 0.1474,
+        "attributes": {
+          "offloaded_db_rpc": false
+        }
+      },
+      {
+        "name": "db_write",
+        "start_s": 7.282,
+        "end_s": 7.3604,
+        "duration_s": 0.0783,
+        "attributes": {}
+      },
+      {
+        "name": "rpc_fanout",
+        "start_s": 7.3604,
+        "end_s": 7.4194,
+        "duration_s": 0.0591,
+        "attributes": {}
+      }
+    ]
+  },
+  {
+    "trace_id": "trace-48",
+    "operator_id": "op-echo",
+    "command_type": "route_override",
+    "idempotency_key": "op-echo-cmd-0037",
+    "total_latency_s": 4.449,
+    "spans": [
+      {
+        "name": "queue_wait",
+        "start_s": 2.8231,
+        "end_s": 7.1046,
+        "duration_s": 4.2816,
+        "attributes": {
+          "attempt": 1
+        }
+      },
+      {
+        "name": "lock_hold",
+        "start_s": 7.1046,
+        "end_s": 7.272,
+        "duration_s": 0.1674,
+        "attributes": {
+          "offloaded_db_rpc": false
+        }
+      },
+      {
+        "name": "db_write",
+        "start_s": 7.1146,
+        "end_s": 7.169,
+        "duration_s": 0.0544,
+        "attributes": {}
+      },
+      {
+        "name": "rpc_fanout",
+        "start_s": 7.169,
+        "end_s": 7.272,
+        "duration_s": 0.1031,
+        "attributes": {}
+      }
+    ]
+  },
+  {
+    "trace_id": "trace-40",
+    "operator_id": "op-bravo",
+    "command_type": "route_override",
+    "idempotency_key": "op-bravo-cmd-0016",
+    "total_latency_s": 4.447,
+    "spans": [
+      {
+        "name": "queue_wait",
+        "start_s": 1.5954,
+        "end_s": 5.9287,
+        "duration_s": 4.3333,
+        "attributes": {
+          "attempt": 0
+        }
+      },
+      {
+        "name": "lock_hold",
+        "start_s": 5.9287,
+        "end_s": 6.0424,
+        "duration_s": 0.1137,
+        "attributes": {
+          "offloaded_db_rpc": false
+        }
+      },
+      {
+        "name": "db_write",
+        "start_s": 5.9387,
+        "end_s": 5.9854,
+        "duration_s": 0.0467,
+        "attributes": {}
+      },
+      {
+        "name": "rpc_fanout",
+        "start_s": 5.9854,
+        "end_s": 6.0424,
+        "duration_s": 0.057,
+        "attributes": {}
+      }
+    ]
+  }
+]

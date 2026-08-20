@@ -1,0 +1,42 @@
+{
+  "overall_latency": {
+    "count": 101,
+    "p50_s": 4.139,
+    "p95_s": 4.4461,
+    "p99_s": 4.5153,
+    "max_s": 4.6332,
+    "mean_s": 3.4339
+  },
+  "latency_by_type": {
+    "priority_reroute": {
+      "count": 14,
+      "p50_s": 2.8603,
+      "p95_s": 4.3662,
+      "p99_s": 4.3662,
+      "max_s": 4.3662,
+      "mean_s": 2.8729
+    },
+    "route_override": {
+      "count": 74,
+      "p50_s": 4.139,
+      "p95_s": 4.447,
+      "p99_s": 4.5153,
+      "max_s": 4.5153,
+      "mean_s": 3.5273
+    },
+    "hold_zone": {
+      "count": 13,
+      "p50_s": 4.1857,
+      "p95_s": 4.6332,
+      "p99_s": 4.6332,
+      "max_s": 4.6332,
+      "mean_s": 3.5064
+    }
+  },
+  "max_queue_depth": 31,
+  "throughput_per_s": 6.781,
+  "counters": {
+    "commands_emitted": 101,
+    "retries": 58
+  }
+}

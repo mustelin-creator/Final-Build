@@ -1,0 +1,83 @@
+{
+  "__comment": "EXAMPLE dashboard export for the route-override command-queue prototype. This is a sandbox artifact meant to show the shape of the observability a real deployment would need. It is not wired to a live datasource.",
+  "title": "Command Queue - Route Overrides (Prototype)",
+  "schemaVersion": 39,
+  "editable": true,
+  "tags": ["prototype", "fleet-ops", "command-queue", "ROBO-2891"],
+  "templating": {
+    "list": [
+      {"name": "command_type", "type": "query", "query": "label_values(command_submission_latency_seconds, command_type)", "multi": true}
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Submission latency (p50 / p95 / p99)",
+      "type": "timeseries",
+      "unit": "s",
+      "targets": [
+        {"expr": "histogram_quantile(0.50, sum(rate(command_submission_latency_seconds_bucket[1m])) by (le))", "legendFormat": "p50"},
+        {"expr": "histogram_quantile(0.95, sum(rate(command_submission_latency_seconds_bucket[1m])) by (le))", "legendFormat": "p95"},
+        {"expr": "histogram_quantile(0.99, sum(rate(command_submission_latency_seconds_bucket[1m])) by (le))", "legendFormat": "p99"}
+      ],
+      "thresholds": [
+        {"value": 1.0, "color": "orange", "op": "gt", "label": "p95 SLO 1s"},
+        {"value": 2.0, "color": "red", "op": "gt", "label": "p99 SLO 2s"}
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Queue depth",
+      "type": "timeseries",
+      "unit": "short",
+      "targets": [
+        {"expr": "command_queue_depth", "legendFormat": "depth"}
+      ],
+      "thresholds": [
+        {"value": 8, "color": "orange", "op": "gt", "label": "backpressure engages"}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Throughput (commands emitted / s)",
+      "type": "timeseries",
+      "unit": "ops",
+      "targets": [
+        {"expr": "sum(rate(command_submission_emitted_total[1m]))", "legendFormat": "emitted/s"}
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Dedupe collapses vs duplicate commands",
+      "type": "timeseries",
+      "unit": "short",
+      "targets": [
+        {"expr": "sum(rate(command_dedupe_collapsed_total[1m]))", "legendFormat": "deduped/s"},
+        {"expr": "sum(rate(command_duplicate_emitted_total[1m]))", "legendFormat": "duplicates/s"}
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "name": "RouteOverrideP95LatencyHigh",
+      "condition": "p95 submission latency > 1s for 5m",
+      "expr": "histogram_quantile(0.95, sum(rate(command_submission_latency_seconds_bucket[5m])) by (le)) > 1.0",
+      "severity": "page",
+      "notes": "Shift-change concurrency likely; check queue depth and lock hold time."
+    },
+    {
+      "name": "RouteOverrideQueueDepthHigh",
+      "condition": "queue depth > 8 for 2m",
+      "expr": "max_over_time(command_queue_depth[2m]) > 8",
+      "severity": "warn",
+      "notes": "Backpressure should be prioritising safety-critical commands."
+    },
+    {
+      "name": "DuplicateRouteCommandsDetected",
+      "condition": "any duplicate route commands emitted",
+      "expr": "increase(command_duplicate_emitted_total[5m]) > 0",
+      "severity": "page",
+      "notes": "Idempotency/dedupe may be disabled or failing - safety-adjacent."
+    }
+  ]
+}

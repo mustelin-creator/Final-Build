@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "scenario": "baseline",
+    "latency": {
+      "count": 101,
+      "p50_s": 4.139,
+      "p95_s": 4.4461,
+      "p99_s": 4.5153,
+      "max_s": 4.6332,
+      "mean_s": 3.4339
+    },
+    "max_queue_depth": 31,
+    "throughput_per_s": 6.781,
+    "commands_emitted": 101,
+    "duplicate_commands": 61,
+    "keys_with_duplicates": 28,
+    "retries": 58,
+    "dedupe_collapses": 0
+  },
+  "improved": {
+    "scenario": "improved",
+    "latency": {
+      "count": 43,
+      "p50_s": 0.1465,
+      "p95_s": 0.1943,
+      "p99_s": 0.2307,
+      "max_s": 0.2307,
+      "mean_s": 0.1413
+    },
+    "max_queue_depth": 1,
+    "throughput_per_s": 21.844,
+    "commands_emitted": 40,
+    "duplicate_commands": 0,
+    "keys_with_duplicates": 0,
+    "retries": 0,
+    "dedupe_collapses": 3
+  }
+}

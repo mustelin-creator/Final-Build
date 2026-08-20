@@ -1,0 +1,17 @@
+{
+  "scenario": "shift_change",
+  "description": "Synthetic shift-change burst: several operators submit route overrides concurrently during a handoff. No real operators, robots, or customer data - all values are fabricated for the sandbox.",
+  "operators": ["op-alpha", "op-bravo", "op-charlie", "op-delta", "op-echo"],
+  "command_types": [
+    {"type": "route_override", "safety_critical": false, "weight": 3},
+    {"type": "priority_reroute", "safety_critical": true, "weight": 1},
+    {"type": "hold_zone", "safety_critical": false, "weight": 1}
+  ],
+  "commands_per_operator": 8,
+  "operator_start_jitter_s": 0.5,
+  "submit_interval_s": 0.2,
+  "submit_interval_jitter_s": 0.08,
+  "double_click_rate": 0.15,
+  "double_click_delay_s": 0.05,
+  "seed": 42
+}
